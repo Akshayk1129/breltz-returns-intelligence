@@ -1,5 +1,6 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { lazy, Suspense } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import { AppShell } from './components/AppShell';
 
 const Screen00 = lazy(() => import('./screens/Screen00'));
@@ -28,6 +29,7 @@ export default function App() {
           <Route path="*" element={<Navigate to="/00-brief" replace />} />
         </Routes>
       </Suspense>
+      <Analytics />
     </AppShell>
   );
 }
